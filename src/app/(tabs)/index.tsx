@@ -11,7 +11,7 @@ export default function HomeScreen() {
           Welcome to Sefiraspace
         </ThemedText>
         <ThemedText variant="body" style={styles.subtitle}>
-          Your journey begins here. Explore the paths that speak to you.
+          Explore the paths that speak to you.
         </ThemedText>
       </View>
     </ScreenContainer>

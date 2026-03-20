@@ -1,7 +1,12 @@
+import { TouchableOpacity } from 'react-native';
+import { useRouter } from 'expo-router';
 import Stack from 'expo-router/stack';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { colors } from '@/theme/colors';
 
 export default function SettingsLayout() {
+  const router = useRouter();
+
   return (
     <Stack
       screenOptions={{
@@ -13,7 +18,17 @@ export default function SettingsLayout() {
         headerBackTitle: 'Back',
       }}
     >
-      <Stack.Screen name="index" options={{ title: 'Settings' }} />
+      <Stack.Screen
+        name="index"
+        options={{
+          title: 'Settings',
+          headerLeft: () => (
+            <TouchableOpacity onPress={() => router.back()}>
+              <Ionicons name="close" size={24} color={colors.text.primary} />
+            </TouchableOpacity>
+          ),
+        }}
+      />
       <Stack.Screen name="account" options={{ title: 'Account' }} />
       <Stack.Screen
         name="privacy-policy"

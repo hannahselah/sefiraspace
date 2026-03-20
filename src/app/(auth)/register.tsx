@@ -87,7 +87,7 @@ export default function RegisterScreen() {
               Begin Your Journey
             </ThemedText>
             <ThemedText variant="body" style={styles.subtitle}>
-              Create your space for growth and reflection
+              Create your space for sefira exploration
             </ThemedText>
           </View>
 
