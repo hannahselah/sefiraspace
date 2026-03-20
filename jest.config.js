@@ -7,4 +7,5 @@ module.exports = {
     '^@/(.*)$': '<rootDir>/src/$1',
   },
   setupFiles: ['./jest.setup.js'],
+  testPathIgnorePatterns: ['/node_modules/', '/.claude/worktrees/'],
 };
