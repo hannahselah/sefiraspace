@@ -32,12 +32,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. App displays tab-based navigation with a pastel palette, clean typography, and sacred geometry motifs
   5. User can access account settings, view the privacy policy, and delete their account with all associated data
   6. All Supabase tables have RLS enabled and an authenticated user cannot access another user's data
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: Expo project scaffolding, Supabase setup, database schema with RLS
-- [ ] 01-02: Auth flows (signup, login, verification, password reset, session persistence, logout)
-- [ ] 01-03: Design system, tab navigation, and settings screens
+- [ ] 01-01-PLAN.md -- Expo project scaffolding, Supabase client, database schema with RLS, design system tokens, shared UI components, and test infrastructure
+- [ ] 01-02-PLAN.md -- Auth provider, auth-gated root layout with Stack.Protected, auth screens (login, register, forgot-password, verify-email, reset-password), deep link handling
+- [ ] 01-03-PLAN.md -- Tab navigation with 4 tabs, settings screens (account, privacy policy, account deletion), end-to-end verification checkpoint
 
 ### Phase 2: Content Model and Assessment
 **Goal**: Users experience the core product loop -- a welcoming onboarding, a reflective branching assessment that directs them to one of three sefirotic paths, or direct browse access to any path
@@ -129,7 +129,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation and Auth | 0/3 | Not started | - |
+| 1. Foundation and Auth | 0/3 | Planning complete | - |
 | 2. Content Model and Assessment | 0/3 | Not started | - |
 | 3. Media Playback | 0/3 | Not started | - |
 | 4. Encrypted Journaling | 0/2 | Not started | - |
