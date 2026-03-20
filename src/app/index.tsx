@@ -1,29 +1,14 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { Redirect } from 'expo-router';
+import { useAuth } from '@/providers/auth-provider';
 
-export default function HomeScreen() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Sefiraspace</Text>
-      <Text style={styles.subtitle}>Your journey begins here</Text>
-    </View>
-  );
+export default function Index() {
+  const { session, isLoading } = useAuth();
+
+  if (isLoading) return null;
+
+  if (session) {
+    return <Redirect href="/(tabs)" />;
+  }
+
+  return <Redirect href="/(auth)/login" />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#FAFAF9',
-  },
-  title: {
-    fontSize: 30,
-    fontWeight: '600',
-    color: '#292524',
-  },
-  subtitle: {
-    fontSize: 16,
-    color: '#57534E',
-    marginTop: 8,
-  },
-});
