@@ -1,17 +1,30 @@
 import React from 'react';
 import { render } from '@testing-library/react-native';
+import { colors } from '@/theme/colors';
 
-// Mock expo-router Tabs
-const mockTabsScreen = jest.fn(() => null);
-const MockTabs = jest.fn(({ children }: { children: React.ReactNode }) => {
-  return <>{children}</>;
+// Track calls to Tabs and Tabs.Screen
+const tabsScreenCalls: any[] = [];
+let tabsProps: any = {};
+
+// Mock expo-router with Tabs that tracks its props and Tabs.Screen calls
+jest.mock('expo-router', () => {
+  const TabsScreen = (props: any) => {
+    tabsScreenCalls.push(props);
+    return null;
+  };
+
+  const Tabs = (props: any) => {
+    tabsProps = props;
+    // Render children so Tabs.Screen components get called
+    return <>{props.children}</>;
+  };
+  Tabs.Screen = TabsScreen;
+
+  return {
+    Tabs,
+    useRouter: jest.fn(() => ({ push: jest.fn() })),
+  };
 });
-MockTabs.Screen = mockTabsScreen;
-
-jest.mock('expo-router', () => ({
-  Tabs: MockTabs,
-  useRouter: jest.fn(() => ({ push: jest.fn() })),
-}));
 
 // Mock Ionicons
 jest.mock('@expo/vector-icons/Ionicons', () => {
@@ -23,35 +36,31 @@ jest.mock('@expo/vector-icons/Ionicons', () => {
 });
 
 import TabsLayout from '../(tabs)/_layout';
-import { colors } from '@/theme/colors';
 
 describe('TabsLayout', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    tabsScreenCalls.length = 0;
+    tabsProps = {};
   });
 
   it('renders 4 tab screens (Home, Discover, Paths, Profile)', () => {
     render(<TabsLayout />);
 
-    // MockTabs.Screen should be called 4 times (for 4 tabs)
-    expect(mockTabsScreen).toHaveBeenCalledTimes(4);
+    expect(tabsScreenCalls).toHaveLength(4);
 
-    // Extract all tab names from calls
-    const tabNames = mockTabsScreen.mock.calls.map(
-      (call: any[]) => call[0]?.options?.title,
+    const tabTitles = tabsScreenCalls.map(
+      (call: any) => call.options?.title,
     );
-    expect(tabNames).toContain('Home');
-    expect(tabNames).toContain('Discover');
-    expect(tabNames).toContain('Paths');
-    expect(tabNames).toContain('Profile');
+    expect(tabTitles).toContain('Home');
+    expect(tabTitles).toContain('Discover');
+    expect(tabTitles).toContain('Paths');
+    expect(tabTitles).toContain('Profile');
   });
 
   it('uses lavender[500] as active tint color', () => {
     render(<TabsLayout />);
 
-    // MockTabs should be called with screenOptions containing activeTintColor
-    const tabsCall = MockTabs.mock.calls[0][0];
-    expect(tabsCall.screenOptions.tabBarActiveTintColor).toBe(
+    expect(tabsProps.screenOptions.tabBarActiveTintColor).toBe(
       colors.lavender[500],
     );
   });

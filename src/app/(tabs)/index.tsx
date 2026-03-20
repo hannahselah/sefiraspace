@@ -8,10 +8,10 @@ export default function HomeScreen() {
     <ScreenContainer>
       <View style={styles.content}>
         <ThemedText variant="heading" style={styles.title}>
-          Sefiraspace
+          Welcome to Sefiraspace
         </ThemedText>
         <ThemedText variant="body" style={styles.subtitle}>
-          Your journey begins here
+          Your journey begins here. Explore the paths that speak to you.
         </ThemedText>
       </View>
     </ScreenContainer>
