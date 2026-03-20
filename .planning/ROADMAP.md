@@ -35,7 +35,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md -- Expo project scaffolding, Supabase client, database schema with RLS, design system tokens, shared UI components, and test infrastructure
+- [x] 01-01-PLAN.md -- Expo project scaffolding, Supabase client, database schema with RLS, design system tokens, shared UI components, and test infrastructure
 - [ ] 01-02-PLAN.md -- Auth provider, auth-gated root layout with Stack.Protected, auth screens (login, register, forgot-password, verify-email, reset-password), deep link handling
 - [ ] 01-03-PLAN.md -- Tab navigation with 4 tabs, settings screens (account, privacy policy, account deletion), end-to-end verification checkpoint
 
@@ -129,7 +129,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation and Auth | 0/3 | Planning complete | - |
+| 1. Foundation and Auth | 1/3 | Executing | - |
 | 2. Content Model and Assessment | 0/3 | Not started | - |
 | 3. Media Playback | 0/3 | Not started | - |
 | 4. Encrypted Journaling | 0/2 | Not started | - |
@@ -138,4 +138,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 ---
 *Roadmap created: 2026-03-11*
-*Last updated: 2026-03-11*
+*Last updated: 2026-03-20*

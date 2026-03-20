@@ -93,19 +93,19 @@
 
 ### Design & UX
 
-- [ ] **UX-01**: App uses pastel palette (soft lavenders, gentle teals, warm golds)
-- [ ] **UX-02**: Subtle sacred geometry used as background/design motif
-- [ ] **UX-03**: Typography is clean, readable, spiritual but not ornate
-- [ ] **UX-04**: Tone of copy is warm, reflective, inviting — honors Jewish tradition while remaining accessible
+- [x] **UX-01**: App uses pastel palette (soft lavenders, gentle teals, warm golds)
+- [x] **UX-02**: Subtle sacred geometry used as background/design motif
+- [x] **UX-03**: Typography is clean, readable, spiritual but not ornate
+- [x] **UX-04**: Tone of copy is warm, reflective, inviting — honors Jewish tradition while remaining accessible
 - [ ] **UX-05**: Loading states and errors are calm and non-jarring
 - [ ] **UX-06**: App feels native on iOS, Android, and web
 
 ### Security & Privacy
 
-- [ ] **SEC-01**: All Supabase tables have Row-Level Security enabled from day one
+- [x] **SEC-01**: All Supabase tables have Row-Level Security enabled from day one
 - [ ] **SEC-02**: Journal encryption keys stored securely per-device (Expo SecureStore)
 - [ ] **SEC-03**: No journal plaintext ever transmitted to or stored on the server
-- [ ] **SEC-04**: Database schema enforces user isolation (no cross-user data leakage)
+- [x] **SEC-04**: Database schema enforces user isolation (no cross-user data leakage)
 
 ## v2 Requirements
 
@@ -199,16 +199,16 @@
 | SETT-02 | Phase 6 | Pending |
 | SETT-03 | Phase 1 | Pending |
 | SETT-04 | Phase 1 | Pending |
-| UX-01 | Phase 1 | Pending |
-| UX-02 | Phase 1 | Pending |
-| UX-03 | Phase 1 | Pending |
-| UX-04 | Phase 1 | Pending |
+| UX-01 | Phase 1 | Complete |
+| UX-02 | Phase 1 | Complete |
+| UX-03 | Phase 1 | Complete |
+| UX-04 | Phase 1 | Complete |
 | UX-05 | Phase 3 | Pending |
 | UX-06 | Phase 3 | Pending |
-| SEC-01 | Phase 1 | Pending |
+| SEC-01 | Phase 1 | Complete |
 | SEC-02 | Phase 4 | Pending |
 | SEC-03 | Phase 4 | Pending |
-| SEC-04 | Phase 1 | Pending |
+| SEC-04 | Phase 1 | Complete |
 
 **Coverage:**
 - v1 requirements: 60 total
@@ -217,4 +217,4 @@
 
 ---
 *Requirements defined: 2026-03-11*
-*Last updated: 2026-03-11 after roadmap creation*
+*Last updated: 2026-03-20 after 01-01 completion (6 requirements complete)*
