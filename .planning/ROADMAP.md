@@ -53,7 +53,7 @@ Plans:
 **Plans**: TBD
 
 Plans:
-- [ ] 02-01: Sefirotic paths data model, content seeding, and placeholder content architecture
+- [x] 02-01: Sefirotic paths data model, content seeding, and placeholder content architecture
 - [ ] 02-02: Onboarding flow and branching assessment engine
 - [ ] 02-03: Path screens, browse mode, and returning user navigation
 
@@ -130,7 +130,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation and Auth | 1/3 | Executing | - |
-| 2. Content Model and Assessment | 0/3 | Not started | - |
+| 2. Content Model and Assessment | 1/3 | Executing | - |
 | 3. Media Playback | 0/3 | Not started | - |
 | 4. Encrypted Journaling | 0/2 | Not started | - |
 | 5. Journey Map and History | 0/2 | Not started | - |
@@ -138,4 +138,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 ---
 *Roadmap created: 2026-03-11*
-*Last updated: 2026-03-20*
+*Last updated: 2026-03-30*

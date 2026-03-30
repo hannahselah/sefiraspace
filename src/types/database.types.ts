@@ -20,6 +20,98 @@ export interface Database {
           updated_at?: string;
         };
       };
+      sefirotic_paths: {
+        Row: {
+          id: string;
+          slug: string;
+          name: string;
+          sefirah_a: string;
+          sefirah_b: string;
+          core_dynamic: string;
+          description: string;
+          educational_context: string | null;
+          display_order: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          slug: string;
+          name: string;
+          sefirah_a: string;
+          sefirah_b: string;
+          core_dynamic: string;
+          description: string;
+          educational_context?: string | null;
+          display_order?: number;
+        };
+        Update: {
+          slug?: string;
+          name?: string;
+          sefirah_a?: string;
+          sefirah_b?: string;
+          core_dynamic?: string;
+          description?: string;
+          educational_context?: string | null;
+          display_order?: number;
+        };
+      };
+      path_content: {
+        Row: {
+          id: string;
+          path_id: string;
+          content_type: Database['public']['Enums']['content_type'];
+          title: string;
+          description: string | null;
+          media_url: string | null;
+          journal_prompt: string | null;
+          duration_seconds: number | null;
+          is_placeholder: boolean;
+          display_order: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          path_id: string;
+          content_type: Database['public']['Enums']['content_type'];
+          title: string;
+          description?: string | null;
+          media_url?: string | null;
+          journal_prompt?: string | null;
+          duration_seconds?: number | null;
+          is_placeholder?: boolean;
+          display_order?: number;
+        };
+        Update: {
+          path_id?: string;
+          content_type?: Database['public']['Enums']['content_type'];
+          title?: string;
+          description?: string | null;
+          media_url?: string | null;
+          journal_prompt?: string | null;
+          duration_seconds?: number | null;
+          is_placeholder?: boolean;
+          display_order?: number;
+        };
+      };
+      user_assessments: {
+        Row: {
+          id: string;
+          user_id: string;
+          path_id: string;
+          answers: Record<string, unknown>;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          path_id: string;
+          answers?: Record<string, unknown>;
+        };
+        Update: {
+          path_id?: string;
+          answers?: Record<string, unknown>;
+        };
+      };
     };
     Views: Record<string, never>;
     Functions: {
@@ -28,7 +120,9 @@ export interface Database {
         Returns: void;
       };
     };
-    Enums: Record<string, never>;
+    Enums: {
+      content_type: 'video' | 'audio' | 'journal';
+    };
     CompositeTypes: Record<string, never>;
   };
 }
