@@ -54,7 +54,7 @@ Plans:
 
 Plans:
 - [x] 02-01-PLAN.md -- Sefirotic paths data model, content seeding, and placeholder content architecture
-- [ ] 02-02-PLAN.md -- Onboarding welcome flow and branching assessment engine
+- [x] 02-02-PLAN.md -- Onboarding welcome flow and branching assessment engine
 - [ ] 02-03-PLAN.md -- Path screens, browse mode, and returning user navigation
 
 ### Phase 3: Media Playback
@@ -129,8 +129,8 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation and Auth | 1/3 | Executing | - |
-| 2. Content Model and Assessment | 1/3 | Executing | - |
+| 1. Foundation and Auth | 3/3 | Complete | 2026-03-30 |
+| 2. Content Model and Assessment | 2/3 | Executing | - |
 | 3. Media Playback | 0/3 | Not started | - |
 | 4. Encrypted Journaling | 0/2 | Not started | - |
 | 5. Journey Map and History | 0/2 | Not started | - |
