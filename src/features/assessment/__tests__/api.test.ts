@@ -5,48 +5,22 @@ import {
   fetchAssessmentHistory,
 } from '../api';
 
-// Helper to create a chainable mock that resolves at the end
+// Helper to create a deeply chainable mock that resolves at any depth
 function mockQuery(resolvedValue: { data: unknown; error: unknown }) {
-  return () =>
-    new Proxy(
+  function createProxy(): unknown {
+    return new Proxy(
       {},
       {
         get: (_target, prop) => {
           if (prop === 'then') {
             return (resolve: (val: unknown) => void) => resolve(resolvedValue);
           }
-          return jest.fn().mockReturnValue(
-            new Proxy(
-              {},
-              {
-                get: (_t, p) => {
-                  if (p === 'then') {
-                    return (resolve: (val: unknown) => void) =>
-                      resolve(resolvedValue);
-                  }
-                  return jest.fn().mockReturnValue(
-                    new Proxy(
-                      {},
-                      {
-                        get: (_t2, p2) => {
-                          if (p2 === 'then') {
-                            return (resolve: (val: unknown) => void) =>
-                              resolve(resolvedValue);
-                          }
-                          return jest
-                            .fn()
-                            .mockReturnValue(resolvedValue);
-                        },
-                      },
-                    ),
-                  );
-                },
-              },
-            ),
-          );
+          return jest.fn().mockReturnValue(createProxy());
         },
       },
     );
+  }
+  return () => createProxy();
 }
 
 const mockAssessment = {
