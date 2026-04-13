@@ -1,3 +1,19 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
+status: executing
+stopped_at: Completed 02-02 (Onboarding welcome flow and assessment engine)
+last_updated: "2026-04-13T01:59:46.092Z"
+last_activity: 2026-04-12 -- Completed 02-02 (Onboarding welcome flow and assessment engine)
+progress:
+  total_phases: 6
+  completed_phases: 1
+  total_plans: 4
+  completed_plans: 4
+  percent: 30
+---
+
 # Project State
 
 ## Project Reference
@@ -10,29 +26,29 @@ See: .planning/PROJECT.md (updated 2026-03-11)
 ## Current Position
 
 Phase: 2 of 6 (Content Model and Assessment)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: Executing
-Last activity: 2026-03-30 -- Completed 02-01 (Sefirotic paths data model, content seeding, API layer)
+Last activity: 2026-04-12 -- Completed 02-02 (Onboarding welcome flow and assessment engine)
 
-Progress: [▓▓▓░░░░░░░] 20%
+Progress: [▓▓▓▓░░░░░░] 30%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 15.3 min
-- Total execution time: 0.8 hours
+- Total plans completed: 4
+- Average duration: 14.5 min
+- Total execution time: 1.0 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. Foundation and Auth | 2 | 31 min | 15.5 min |
-| 2. Content Model and Assessment | 1 | 15 min | 15 min |
+| 2. Content Model and Assessment | 2 | 25 min | 12.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 18m, 13m, 15m
-- Trend: stable
+- Last 5 plans: 18m, 13m, 15m, 10m
+- Trend: improving
 
 *Updated after each plan completion*
 
@@ -55,6 +71,9 @@ Recent decisions affecting current work:
 - [01-02]: Mapped Supabase errors to warm user-facing copy per UX-04
 - [01-02]: Added (tabs) route group placeholder for authenticated app shell
 - [01-02]: Installed expo-auth-session + expo-crypto for deep link token extraction
+- [02-02]: Decision tree stored as flat Record<string, AssessmentTreeNode> with ROOT_NODE_ID for O(1) lookup
+- [02-02]: Added Relationships arrays to database.types.ts for Supabase v2.99 type inference compatibility
+- [02-02]: Onboarding gating in (tabs)/_layout.tsx via useEffect, separate from auth guard in root layout
 
 ### Pending Todos
 
@@ -68,6 +87,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-30
-Stopped at: Completed 02-01 (Sefirotic paths data model, content seeding, API layer)
+Last session: 2026-04-12
+Stopped at: Completed 02-02 (Onboarding welcome flow and assessment engine)
 Resume file: None

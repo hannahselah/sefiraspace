@@ -16,18 +16,18 @@
 
 ### Onboarding
 
-- [ ] **ONBR-01**: First-time user sees a welcome flow (3-5 skippable screens)
-- [ ] **ONBR-02**: Welcome flow introduces the concept of sefirot and sefirotic paths
-- [ ] **ONBR-03**: Welcome flow leads naturally into the self-assessment
+- [x] **ONBR-01**: First-time user sees a welcome flow (3-5 skippable screens)
+- [x] **ONBR-02**: Welcome flow introduces the concept of sefirot and sefirotic paths
+- [x] **ONBR-03**: Welcome flow leads naturally into the self-assessment
 
 ### Assessment
 
-- [ ] **ASMNT-01**: User can take a branching self-assessment (~5 questions)
-- [ ] **ASMNT-02**: Assessment questions span emotional, intellectual, and physical dimensions
-- [ ] **ASMNT-03**: Each answer narrows the result (decision tree, not scoring)
-- [ ] **ASMNT-04**: Assessment result directs user to one of 3 sefirotic paths
-- [ ] **ASMNT-05**: User receives result with reflective framing (not clinical output)
-- [ ] **ASMNT-06**: User can retake the assessment at any time
+- [x] **ASMNT-01**: User can take a branching self-assessment (~5 questions)
+- [x] **ASMNT-02**: Assessment questions span emotional, intellectual, and physical dimensions
+- [x] **ASMNT-03**: Each answer narrows the result (decision tree, not scoring)
+- [x] **ASMNT-04**: Assessment result directs user to one of 3 sefirotic paths
+- [x] **ASMNT-05**: User receives result with reflective framing (not clinical output)
+- [x] **ASMNT-06**: User can retake the assessment at any time
 
 ### Content & Practices
 
@@ -155,15 +155,15 @@
 | AUTH-04 | Phase 1 | Complete |
 | AUTH-05 | Phase 1 | Complete |
 | AUTH-06 | Phase 1 | Complete |
-| ONBR-01 | Phase 2 | Pending |
-| ONBR-02 | Phase 2 | Pending |
-| ONBR-03 | Phase 2 | Pending |
-| ASMNT-01 | Phase 2 | Pending |
-| ASMNT-02 | Phase 2 | Pending |
-| ASMNT-03 | Phase 2 | Pending |
-| ASMNT-04 | Phase 2 | Pending |
-| ASMNT-05 | Phase 2 | Pending |
-| ASMNT-06 | Phase 2 | Pending |
+| ONBR-01 | Phase 2 | Complete |
+| ONBR-02 | Phase 2 | Complete |
+| ONBR-03 | Phase 2 | Complete |
+| ASMNT-01 | Phase 2 | Complete |
+| ASMNT-02 | Phase 2 | Complete |
+| ASMNT-03 | Phase 2 | Complete |
+| ASMNT-04 | Phase 2 | Complete |
+| ASMNT-05 | Phase 2 | Complete |
+| ASMNT-06 | Phase 2 | Complete |
 | CONT-01 | Phase 2 | Pending |
 | CONT-02 | Phase 2 | Pending |
 | CONT-03 | Phase 2 | Pending |
