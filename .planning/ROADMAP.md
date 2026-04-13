@@ -50,12 +50,12 @@ Plans:
   4. User can browse and access any of the 3 paths directly without taking the assessment
   5. Each path screen displays educational context and practice sections (yoga, meditation, journaling) with placeholder-ready content architecture
   6. Returning user sees clear options to retake the assessment, browse paths, or continue a previous practice
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [x] 02-01: Sefirotic paths data model, content seeding, and placeholder content architecture
-- [ ] 02-02: Onboarding flow and branching assessment engine
-- [ ] 02-03: Path screens, browse mode, and returning user navigation
+- [x] 02-01-PLAN.md -- Sefirotic paths data model, content seeding, and placeholder content architecture
+- [ ] 02-02-PLAN.md -- Onboarding welcome flow and branching assessment engine
+- [ ] 02-03-PLAN.md -- Path screens, browse mode, and returning user navigation
 
 ### Phase 3: Media Playback
 **Goal**: Users can stream yoga videos and play guided meditation audio within the app, including background audio that survives screen lock and 20+ minute sessions on both platforms
@@ -138,4 +138,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 ---
 *Roadmap created: 2026-03-11*
-*Last updated: 2026-03-30*
+*Last updated: 2026-04-12*
