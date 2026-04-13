@@ -22,7 +22,10 @@ jest.mock('expo-router', () => {
 
   return {
     Tabs,
-    useRouter: jest.fn(() => ({ push: jest.fn() })),
+    useRouter: jest.fn(() => ({
+      push: jest.fn(),
+      replace: jest.fn(),
+    })),
   };
 });
 
@@ -35,6 +38,48 @@ jest.mock('@expo/vector-icons/Ionicons', () => {
   };
 });
 
+// Mock auth provider -- return a user with completed onboarding
+jest.mock('@/providers/auth-provider', () => ({
+  useAuth: jest.fn(() => ({
+    user: { id: 'test-user-id' },
+    session: { user: { id: 'test-user-id' } },
+    isLoading: false,
+  })),
+}));
+
+// Mock supabase to return onboarding_completed = true
+jest.mock('@/lib/supabase', () => ({
+  supabase: {
+    from: jest.fn(() => ({
+      select: jest.fn(() => ({
+        eq: jest.fn(() => ({
+          single: jest.fn(() =>
+            Promise.resolve({
+              data: { onboarding_completed: true },
+              error: null,
+            }),
+          ),
+        })),
+      })),
+    })),
+  },
+}));
+
+// Mock LoadingIndicator
+jest.mock('@/components/ui/loading-indicator', () => ({
+  LoadingIndicator: () => null,
+}));
+
+// Mock ScreenContainer
+jest.mock('@/components/layout/screen-container', () => {
+  const { View } = require('react-native');
+  return {
+    ScreenContainer: ({ children }: { children: React.ReactNode }) => (
+      <View>{children}</View>
+    ),
+  };
+});
+
 import TabsLayout from '../(tabs)/_layout';
 
 describe('TabsLayout', () => {
@@ -43,8 +88,11 @@ describe('TabsLayout', () => {
     tabsProps = {};
   });
 
-  it('renders 4 tab screens (Home, Discover, Paths, Profile)', () => {
+  it('renders 4 tab screens (Home, Discover, Paths, Profile)', async () => {
     render(<TabsLayout />);
+
+    // Wait for async onboarding check to complete
+    await new Promise((resolve) => setTimeout(resolve, 50));
 
     expect(tabsScreenCalls).toHaveLength(4);
 
@@ -57,8 +105,10 @@ describe('TabsLayout', () => {
     expect(tabTitles).toContain('Profile');
   });
 
-  it('uses lavender[500] as active tint color', () => {
+  it('uses lavender[500] as active tint color', async () => {
     render(<TabsLayout />);
+
+    await new Promise((resolve) => setTimeout(resolve, 50));
 
     expect(tabsProps.screenOptions.tabBarActiveTintColor).toBe(
       colors.lavender[500],

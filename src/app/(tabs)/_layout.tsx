@@ -1,8 +1,53 @@
-import { Tabs } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { Tabs, useRouter } from 'expo-router';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { LoadingIndicator } from '@/components/ui/loading-indicator';
+import { ScreenContainer } from '@/components/layout/screen-container';
+import { useAuth } from '@/providers/auth-provider';
+import { supabase } from '@/lib/supabase';
 import { colors } from '@/theme/colors';
+import { View } from 'react-native';
 
 export default function TabsLayout() {
+  const { user } = useAuth();
+  const router = useRouter();
+  const [checking, setChecking] = useState(true);
+
+  useEffect(() => {
+    async function checkOnboarding() {
+      if (!user) {
+        setChecking(false);
+        return;
+      }
+      try {
+        const { data } = await supabase
+          .from('profiles')
+          .select('onboarding_completed')
+          .eq('id', user.id)
+          .single();
+
+        if (data && !data.onboarding_completed) {
+          router.replace('/(onboarding)/welcome');
+          return;
+        }
+      } catch {
+        // If profile fetch fails, let user through to tabs
+      }
+      setChecking(false);
+    }
+    checkOnboarding();
+  }, [user, router]);
+
+  if (checking) {
+    return (
+      <ScreenContainer>
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+          <LoadingIndicator />
+        </View>
+      </ScreenContainer>
+    );
+  }
+
   return (
     <Tabs
       screenOptions={{

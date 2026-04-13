@@ -19,6 +19,7 @@ export interface Database {
           onboarding_completed?: boolean;
           updated_at?: string;
         };
+        Relationships: [];
       };
       sefirotic_paths: {
         Row: {
@@ -54,6 +55,7 @@ export interface Database {
           educational_context?: string | null;
           display_order?: number;
         };
+        Relationships: [];
       };
       path_content: {
         Row: {
@@ -92,6 +94,15 @@ export interface Database {
           is_placeholder?: boolean;
           display_order?: number;
         };
+        Relationships: [
+          {
+            foreignKeyName: 'path_content_path_id_fkey';
+            columns: ['path_id'];
+            isOneToOne: false;
+            referencedRelation: 'sefirotic_paths';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       user_assessments: {
         Row: {
@@ -111,6 +122,15 @@ export interface Database {
           path_id?: string;
           answers?: Record<string, unknown>;
         };
+        Relationships: [
+          {
+            foreignKeyName: 'user_assessments_path_id_fkey';
+            columns: ['path_id'];
+            isOneToOne: false;
+            referencedRelation: 'sefirotic_paths';
+            referencedColumns: ['id'];
+          },
+        ];
       };
     };
     Views: Record<string, never>;
